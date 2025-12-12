@@ -1,0 +1,36 @@
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+df=pd.read_csv(r'C:\Users\91952\OneDrive\Desktop\titanic_data.csv')
+print(df)
+from sklearn import preprocessing
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+df['age']=df['age'].fillna(df['age'].median())
+print(df)
+df.isnull().sum()
+df.drop(['sibsp','parch','fare','embarked','who','embark_town','deck'],axis=1)
+from sklearn.preprocessing import LabelEncoder
+a=LabelEncoder()
+df['sex_lab']=a.fit_transform(df['sex'])
+df['class_lab']=a.fit_transform(df['class'])
+df['adult_male_lab']=a.fit_transform(df['adult_male'])
+b=df[['sex_lab','class_lab','adult_male_lab','age']]
+print(b)
+y=df['survived']
+print(y)
+x=b
+print(x)
+x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.2,random_state=42)
+print(x_train,x_test,y_train,y_test)
+lgr=LogisticRegression()
+lgr.fit(x_train,y_train)
+y_pred=lgr.predict(x_test)
+accuracy=accuracy_score(y_test,y_pred)
+print(accuracy)
+from sklearn.metrics import classification_report,confusion_matrix
+confusion_matrix(y_test,y_pred)
+c=classification_report(y_test,y_pred)
+print(c)
